@@ -794,14 +794,17 @@
     ctx.restore();
 
     var pw = Math.min(W - 32, 560), ph = Math.min(H * 0.62, 410);
+    /* raden, knappen och BÖRJA-skylten ryms under varandra inne i rutan */
+    var r = clamp(Math.min(W, H) * 0.075, 38, 62);
+    ph = Math.min(H - 24, Math.max(ph, (pw * 0.0575 + r * 2.41 + 48) / 0.45));
     var px = W / 2 - pw / 2, py = H * 0.5 - ph / 2 - H * 0.02;
     rr(px + 6, py + 10, pw, ph, 30, 'rgba(30,46,40,0.22)');
     rr(px, py, pw, ph, 30, COL.cream);
     rr(px + 8, py + 8, pw - 16, ph - 16, 24, 'rgba(255,255,255,0.55)');
 
-    textFit('Vad fattas i raden?', W / 2, py + ph * 0.15, pw - 40, Math.round(pw * 0.105), COL.ink, 800);
-    textFit('Kotten lägger en rad. Filten kommer.', W / 2, py + ph * 0.29, pw - 46, Math.round(pw * 0.046), COL.muted, 700);
-    textFit('Vilken sak fattas i mönstret?', W / 2, py + ph * 0.38, pw - 46, Math.round(pw * 0.046), COL.muted, 700);
+    textFit('Vad fattas i raden?', W / 2, py + ph * 0.15, pw - 40, Math.round(Math.min(pw * 0.105, ph * 0.12)), COL.ink, 800);
+    textFit('Kotten lägger en rad. Filten kommer.', W / 2, py + ph * 0.29, pw - 46, Math.round(Math.min(pw * 0.046, ph * 0.055)), COL.muted, 700);
+    textFit('Vilken sak fattas i mönstret?', W / 2, py + ph * 0.38, pw - 46, Math.round(Math.min(pw * 0.046, ph * 0.055)), COL.muted, 700);
 
     // liten bild: en rad brickor med ett hål
     var n = 5, typer = ['apple', 'mushroom', 'apple', 'mushroom', 'apple'];
@@ -824,8 +827,7 @@
       if (i !== 3) drawSak(typer[i], cx, by, bs * 0.78, false);
     }
 
-    var r = clamp(Math.min(W, H) * 0.075, 38, 62);
-    var cy = py + ph - r - 26;
+    var cy = by + bs * 0.52 + r * 1.25 + 8;
     var pul = 1 + 0.035 * Math.sin(t * 6.2);
     ctx.save();
     ctx.globalAlpha = 0.18; circ(W / 2, cy, r * 1.32 * pul, COL.mint); ctx.restore();
